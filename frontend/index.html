@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Knowledge Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="app-kicker">Knowledge Hub</p>
+      <h1>Knowledge Resource Management</h1>
+      <p class="app-subtitle">Role-based knowledge sharing, approvals, and insights.</p>
+    </div>
+    <div class="user-chip" id="userChip">
+      <span id="userName">Guest</span>
+      <span class="role-pill" id="userRole">Not signed in</span>
+      <button class="ghost" id="logoutBtn" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="loginSection">
+      <h2>Login</h2>
+      <p>Authenticate to access role-specific features.</p>
+      <form id="loginForm">
+        <div class="form-row">
+          <label for="username">Username</label>
+          <input id="username" name="username" placeholder="consultant1" required />
+        </div>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" type="password" name="password" placeholder="pass123" required />
+        </div>
+        <button type="submit">Login</button>
+        <p class="error" id="loginError" aria-live="polite"></p>
+      </form>
+      <div class="hint">
+        <p><strong>Demo accounts:</strong></p>
+        <p>Consultant: consultant1 / pass123</p>
+        <p>Knowledge Champion: champion1 / pass123</p>
+        <p>Admin: admin1 / pass123</p>
+      </div>
+    </section>
+
+    <section class="card" id="dashboardSection" hidden>
+      <h2 id="welcomeMessage">Welcome</h2>
+      <div class="grid two">
+        <div class="panel">
+          <h3>Quick Links</h3>
+          <div class="quick-links">
+            <button class="link-btn" data-role="Consultant" data-target="submitSection">Submit Knowledge</button>
+            <button class="link-btn" data-target="searchSection">Search Knowledge</button>
+            <button class="link-btn" data-role="Knowledge Champion" data-target="approvalsSection">Approvals</button>
+            <button class="link-btn" data-target="recommendationsSection">Recommendations</button>
+            <button class="link-btn" data-target="leaderboardSection">Leaderboard</button>
+            <button class="link-btn" data-role="Admin" data-target="adminSection">User Management</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Notifications</h3>
+          <ul id="notificationsList" class="list"></ul>
+        </div>
+      </div>
+      <div class="panel slider-panel">
+        <div class="slider-header">
+          <h3>Highlights</h3>
+          <div class="slider-controls">
+            <button class="ghost" type="button" data-slide="prev" aria-label="Previous highlight">◀</button>
+            <button class="ghost" type="button" data-slide="next" aria-label="Next highlight">▶</button>
+          </div>
+        </div>
+        <div class="slider-track" data-slider>
+          <article class="slider-card">
+            <h4>New Submissions</h4>
+            <p>Track incoming knowledge items and their validation status.</p>
+          </article>
+          <article class="slider-card">
+            <h4>Top Contributors</h4>
+            <p>See the highest scoring consultants this week.</p>
+          </article>
+          <article class="slider-card">
+            <h4>Smart Search</h4>
+            <p>Filter by project, tag, status, and date in seconds.</p>
+          </article>
+          <article class="slider-card">
+            <h4>Fast Approvals</h4>
+            <p>Approve, reject, or request revisions in one click.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="submitSection" hidden data-role="Consultant">
+      <h2>Submit Knowledge Resource</h2>
+      <form id="submitForm">
+        <div class="form-row">
+          <label for="resourceTitle">Title</label>
+          <input id="resourceTitle" name="title" required />
+        </div>
+        <div class="form-row">
+          <label for="resourceDescription">Description</label>
+          <textarea id="resourceDescription" name="description" rows="3" required></textarea>
+        </div>
+        <div class="form-row">
+          <label for="resourceTags">Tags/Keywords (comma separated)</label>
+          <input id="resourceTags" name="tags" />
+        </div>
+        <div class="form-row">
+          <label for="resourceProject">Project</label>
+          <input id="resourceProject" name="project" required />
+        </div>
+        <div class="form-row">
+          <label for="resourceFile">Upload File (PDF, DOCX, Image)</label>
+          <input id="resourceFile" name="file" type="file" accept=".pdf,.doc,.docx,image/*" required />
+          <p class="hint">Files are mocked; filename is stored for demo.</p>
+        </div>
+        <button type="submit">Submit</button>
+      </form>
+      <div class="status-box" id="submitStatus"></div>
+    </section>
+
+    <section class="card" id="searchSection" hidden>
+      <h2>Search Knowledge Repository</h2>
+      <form id="searchForm" class="filter-grid">
+        <input name="search" placeholder="Search by keyword" />
+        <input name="tag" placeholder="Filter by tag" />
+        <input name="project" placeholder="Filter by project" />
+        <select name="type">
+          <option value="">Type</option>
+          <option value="pdf">PDF</option>
+          <option value="docx">DOCX</option>
+          <option value="image">Image</option>
+        </select>
+        <select name="status">
+          <option value="">Status</option>
+          <option value="Approved">Approved</option>
+          <option value="Rejected">Rejected</option>
+          <option value="Pending Validation">Pending Validation</option>
+          <option value="Revision Requested">Revision Requested</option>
+        </select>
+        <input type="date" name="dateFrom" />
+        <input type="date" name="dateTo" />
+        <button type="submit">Search</button>
+      </form>
+      <div id="searchResults" class="list"></div>
+      <div id="aiRecommendation" class="hint"></div>
+    </section>
+
+    <section class="card" id="approvalsSection" hidden data-role="Knowledge Champion">
+      <h2>Pending Approvals</h2>
+      <div id="approvalsList" class="list"></div>
+    </section>
+
+    <section class="card" id="recommendationsSection" hidden>
+      <h2>Recommendations</h2>
+      <div class="grid two">
+        <div>
+          <h3>Resources</h3>
+          <ul id="recommendationResources" class="list"></ul>
+        </div>
+        <div>
+          <h3>Experts</h3>
+          <ul id="recommendationExperts" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="feedbackSection" hidden>
+      <h2>Feedback</h2>
+      <form id="feedbackForm">
+        <div class="form-row">
+          <label for="feedbackResource">Resource</label>
+          <select id="feedbackResource" required></select>
+        </div>
+        <div class="form-row">
+          <label for="feedbackRating">Rating (1-5)</label>
+          <input id="feedbackRating" type="number" min="1" max="5" value="5" required />
+        </div>
+        <div class="form-row">
+          <label for="feedbackComment">Comment</label>
+          <textarea id="feedbackComment" rows="3" required></textarea>
+        </div>
+        <button type="submit">Submit Feedback</button>
+      </form>
+      <div id="feedbackList" class="list"></div>
+    </section>
+
+    <section class="card" id="leaderboardSection" hidden>
+      <h2>Leaderboard</h2>
+      <div id="leaderboardList" class="list"></div>
+    </section>
+
+    <section class="card" id="adminSection" hidden data-role="Admin">
+      <h2>Admin Panel</h2>
+      <form id="userForm" class="filter-grid">
+        <input id="userName" placeholder="Full name" required />
+        <input id="userUsername" placeholder="Username" required />
+        <input id="userPassword" type="password" placeholder="Password" required />
+        <select id="userRoleSelect" required>
+          <option value="Consultant">Consultant</option>
+          <option value="Knowledge Champion">Knowledge Champion</option>
+          <option value="Admin">Admin</option>
+        </select>
+        <button type="submit" id="userSubmitBtn">Add User</button>
+      </form>
+      <div id="userList" class="list"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>
+      <strong>Knowledge Hub</strong>
+      <span>Role-based knowledge management platform</span>
+    </div>
+    <div>
+      <span>Support: support@knowledgehub.demo</span>
+      <span>© 2026 Knowledge Hub</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
